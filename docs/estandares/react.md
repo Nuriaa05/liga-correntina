@@ -15,6 +15,7 @@ Stack: React, TypeScript, Vite, Vitest. Además de [general.md](general.md).
 | Constantes | `UPPER_SNAKE_CASE` | `MAX_EQUIPOS` |
 | Props | `camelCase`; handlers `onAlgo` | `onSeleccionar` |
 | E2E | `e2e/<tema>.spec.ts` | `inicio.spec.ts` |
+| Estilos | `<Componente>.module.css`, al lado | `ListaEquipos.module.css` |
 
 ## Arquitectura
 
@@ -32,9 +33,19 @@ src/
 - Lógica pura (cálculos) fuera del componente, en funciones testeables.
 - Sin estado global ni librerías nuevas.
 
+## Estilos
+
+- CSS Modules: cada componente con estilos propios tiene su `<Componente>.module.css` al lado (Vite lo soporta sin dependencias).
+- Sin estilos inline (`style={...}`) ni clases globales nuevas.
+
+## Accesibilidad
+
+- Cada tarjeta o ítem independiente es un `<article>` con nombre accesible (`aria-label` o un título dentro).
+- La información importante nunca se indica solo con color: siempre hay texto que la diga (ej. "Ganó").
+
 ## Límites propios
 
-- Componente: máximo 60 líneas de JSX + lógica.
+- Componente: máximo 40 líneas de JSX + lógica.
 - Props: máximo 5. Más → agrupar en un objeto tipado.
 
 ## TypeScript
