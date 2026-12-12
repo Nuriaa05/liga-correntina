@@ -34,9 +34,13 @@ e2e/            servidor levantado de verdad
 ## API
 
 - JSON siempre. Status correctos: 200, 201, 400 (entrada inválida), 404 (no existe).
-- Error: `{ "error": "mensaje en español" }`.
+- Error: `{ "error": "mensaje en español", "codigo": "CODIGO_DEL_ERROR" }`.
+  - `codigo` en `UPPER_SNAKE_CASE`, estable (el cliente decide con él, no con el texto). Ej.: `EQUIPO_NO_EXISTE`.
+  - Los códigos se definen como constantes, no como textos sueltos.
 - Se valida el body y los parámetros antes de usarlos.
-- Handler: máximo 15 líneas.
+- La validación va en una función pura aparte (`validarPartido`) que devuelve la lista de errores; el handler solo la llama.
+- Un 400 devuelve **todos** los errores juntos, no solo el primero: `{ "error": "Datos inválidos", "codigo": "DATOS_INVALIDOS", "detalles": ["..."] }`.
+- Handler: máximo 10 líneas.
 
 ## TypeScript
 
