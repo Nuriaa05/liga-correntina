@@ -24,3 +24,10 @@ Los datos se guardan en memoria.
 El pedido está incompleto a propósito: descubrí qué falta decidir.
 
 Probar a mano: `npm run dev` (puerto 3000)
+
+## Implementado
+
+- `POST /partidos`: crea un partido con `{ fecha, local, visitante, golesLocal, golesVisitante }` y responde 201 con su `id`. Si hay datos inválidos responde 400 `DATOS_INVALIDOS` con todos los errores en `detalles`.
+- `GET /equipos/{id}/partidos`: partidos del equipo (local o visitante), ordenados por fecha. Si no existe, 404 `EQUIPO_NO_EXISTE`.
+- Probar: `npm run dev` y `GET http://localhost:3000/equipos/camba-cua/partidos`. Tests: `npm test` y `npm run e2e`.
+- Spec: `specs/partidos/`.
