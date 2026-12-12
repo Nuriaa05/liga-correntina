@@ -10,3 +10,10 @@
 El pedido está incompleto a propósito: descubrí qué falta decidir.
 
 Probar a mano: `npm run dev`
+
+## Implementado
+
+- `TarjetaPartido` muestra cada partido en un `<article>` con fecha, equipos y goles. El ganador va en negrita y con el texto "Ganó <equipo>"; si no, "Empate" o "Pendiente" (con "–" en lugar de goles).
+- La portada lista los 12 partidos en "Partidos", ordenados por fecha e id.
+- Probar: `npm run dev` y abrir `http://localhost:5173`. Tests: `npm test` y `npm run e2e`.
+- Spec: `specs/tarjeta-partido/`.

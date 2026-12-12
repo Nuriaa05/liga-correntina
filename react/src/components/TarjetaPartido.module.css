@@ -1,0 +1,33 @@
+.tarjeta {
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.fecha {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.equipo,
+.ganador {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.25rem 0;
+}
+
+.ganador {
+  font-weight: bold;
+}
+
+.goles {
+  min-width: 1.5rem;
+  text-align: right;
+}
+
+.resultado {
+  margin: 0.5rem 0 0;
+  font-style: italic;
+}
